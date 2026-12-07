@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270" role="img" aria-labelledby="title">
+  <title id="title">VisionX 3D Smart Glasses</title>
+  <style>
+    .glasses-body {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: glassesMotion 8s ease-in-out infinite;
+    }
+    .glare { animation: glare 5s ease-in-out infinite alternate; }
+    .hud-line { animation: hud 3s ease-in-out infinite; }
+    .hud-node { animation: node 2s ease-in-out infinite; }
+    .sensor { animation: blink 1.5s ease-in-out infinite; }
+    .lens-power { animation: lensPower 4.8s ease-in-out infinite; }
+    .temple-left, .temple-right {
+      transform-box: view-box;
+      animation-duration: 6s;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+      animation-direction: alternate;
+    }
+    .temple-left { transform-origin: 105px 86px; animation-name: templeLeft; }
+    .temple-right { transform-origin: 575px 86px; animation-name: templeRight; }
+    @keyframes glassesMotion {
+      0%, 100% { transform: perspective(900px) rotateY(-13deg) rotateX(4deg) translateY(0); }
+      50% { transform: perspective(900px) rotateY(13deg) rotateX(-4deg) translateY(-6px); }
+    }
+    @keyframes templeLeft {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-3deg); }
+    }
+    @keyframes templeRight {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(3deg); }
+    }
+    @keyframes lensPower {
+      0%, 12%, 100% { opacity: 0.78; filter: brightness(0.85); }
+      18%, 30% { opacity: 1; filter: brightness(1.45) saturate(1.2); }
+      36%, 82% { opacity: 0.92; filter: brightness(1.08); }
+      88% { opacity: 0.68; filter: brightness(0.72); }
+    }
+    @keyframes glare { from { opacity: 0.45; transform: translateX(-12px); } to { opacity: 1; transform: translateX(12px); } }
+    @keyframes hud { 0%, 100% { stroke-opacity: 0.2; } 50% { stroke-opacity: 0.7; } }
+    @keyframes node { 0%, 100% { fill-opacity: 0.3; } 50% { fill-opacity: 1; } }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    .hud-bar {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: hudWave 1.8s ease-in-out infinite;
+    }
+    .hud-bar:nth-child(2n) { animation-delay: -.4s; }
+    .hud-bar:nth-child(3n) { animation-delay: -.9s; }
+    .hud-bar:nth-child(5n) { animation-delay: -1.3s; }
+    @keyframes hudWave {
+      0%, 100% { transform: scaleY(.35); }
+      50% { transform: scaleY(1); }
+    }
+    #led-strip rect { animation: ledPulse 2.4s ease-in-out infinite; }
+    @keyframes ledPulse { 50% { opacity: .55; } }
+    .led-halo { animation: ledHalo 2.4s ease-in-out infinite; }
+    @keyframes ledHalo {
+      0%, 100% { opacity: .35; }
+      50% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .glasses-body, .glare, .hud-line, .hud-node, .sensor,
+      .lens-power, .temple-left, .temple-right,
+      .hud-bar, #led-strip rect, .led-halo { animation: none; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="frameMain" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3a4556"/>
+      <stop offset="18%" stop-color="#141a23"/>
+      <stop offset="48%" stop-color="#06080c"/>
+      <stop offset="78%" stop-color="#1c2430"/>
+      <stop offset="100%" stop-color="#05070a"/>
+    </linearGradient>
+    <linearGradient id="frameBevelTop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7c8ea6" stop-opacity="0.75"/>
+      <stop offset="45%" stop-color="#222c3a" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#030508" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="templeGrad" x1="0%" y1="0%" x2="100%" y2="15%">
+      <stop offset="0%" stop-color="#090c12"/>
+      <stop offset="35%" stop-color="#222b38"/>
+      <stop offset="75%" stop-color="#0f141d"/>
+      <stop offset="100%" stop-color="#040609"/>
+    </linearGradient>
+    <linearGradient id="smartLens" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#243b53" stop-opacity="0.88"/>
+      <stop offset="40%" stop-color="#0e1b2a" stop-opacity="0.95"/>
+      <stop offset="85%" stop-color="#060c14" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#13263a" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="glassGlare" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0f6ff" stop-opacity="0.45"/>
+      <stop offset="35%" stop-color="#7dd3fc" stop-opacity="0.12"/>
+      <stop offset="65%" stop-color="#38bdf8" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="chromeAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="50%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.72"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="vxGlow" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="3.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="vxLedGlow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="frameDepth" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="6" flood-color="#000000" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+  <ellipse cx="340" cy="238" rx="265" ry="18" fill="url(#floorShadow)"/>
+  <g class="glasses-body">
+  <g filter="url(#frameDepth)">
+    <path class="temple-left" d="M108 86 L34 55 Q16 49 9 64 L5 82 Q4 90 12 91 L21 91 Q26 91 28 84 L31 74 L104 103 Z"
+          fill="url(#templeGrad)" stroke="#2b3646" stroke-width="1.5"/>
+    <path d="M106 87 L33 57 Q18 52 12 64" fill="none" stroke="#8aa0b8" stroke-width="1.6" stroke-opacity="0.5" stroke-linecap="round"/>
+    <path class="temple-right" d="M572 86 L646 55 Q664 49 671 64 L675 82 Q676 90 668 91 L659 91 Q654 91 652 84 L649 74 L576 103 Z"
+          fill="url(#templeGrad)" stroke="#2b3646" stroke-width="1.5"/>
+    <path d="M574 87 L647 57 Q662 52 668 64" fill="none" stroke="#8aa0b8" stroke-width="1.6" stroke-opacity="0.5" stroke-linecap="round"/>
+  </g>
+  <rect x="82" y="81" width="18" height="9" rx="3" transform="rotate(14 82 81)" fill="url(#chromeAccent)" opacity="0.85"/>
+  <rect x="580" y="85" width="18" height="9" rx="3" transform="rotate(-14 580 85)" fill="url(#chromeAccent)" opacity="0.85"/>
+  <rect x="606" y="69" width="22" height="10" rx="5" transform="rotate(-21 606 69)" fill="#070a10" stroke="#475569" stroke-width="1.2"/>
+  <circle class="led-halo" cx="617" cy="74" r="6" fill="#22c55e" opacity="0.5" transform="rotate(-21 606 69)" filter="url(#vxLedGlow)"/>
+  <circle class="sensor" cx="617" cy="74" r="2.4" fill="#22c55e" transform="rotate(-21 606 69)"/>
+  <g filter="url(#frameDepth)">
+    <path d="M96 82 Q117 56 160 55 L284 52 Q321 51 329 86 L318 167 Q313 202 279 207 Q175 220 118 192 Q93 180 91 147 Z"
+          fill="#030508" transform="translate(-4, 5)"/>
+    <path d="M584 82 Q563 56 520 55 L396 52 Q359 51 351 86 L362 167 Q367 202 401 207 Q505 220 562 192 Q587 180 589 147 Z"
+          fill="#030508" transform="translate(4, 5)"/>
+    <path d="M324 91 Q340 73 356 91" fill="none" stroke="#080b10" stroke-width="20" stroke-linecap="round"/>
+    <path d="M324 89 Q340 71 356 89" fill="none" stroke="url(#frameMain)" stroke-width="16" stroke-linecap="round"/>
+    <path d="M326 85 Q340 73 354 85" fill="none" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="322" cy="116" rx="4.5" ry="11" transform="rotate(12 322 116)" fill="#475569" fill-opacity="0.45" stroke="#94a3b8" stroke-width="0.8"/>
+    <ellipse cx="358" cy="116" rx="4.5" ry="11" transform="rotate(-12 358 116)" fill="#475569" fill-opacity="0.45" stroke="#94a3b8" stroke-width="0.8"/>
+    <path class="lens-power" d="M98 81 Q119 56 161 55 L283 52 Q319 51 327 85 L317 165 Q312 199 278 204 Q176 217 120 190 Q95 178 93 146 Z"
+          fill="url(#smartLens)" stroke="url(#frameMain)" stroke-width="16" stroke-linejoin="round"/>
+    <path d="M98 81 Q119 56 161 55 L283 52 Q319 51 327 85 L317 165 Q312 199 278 204 Q176 217 120 190 Q95 178 93 146 Z"
+          fill="none" stroke="url(#frameBevelTop)" stroke-width="2.2" stroke-linejoin="round"/>
+    <path class="lens-power" d="M582 81 Q561 56 519 55 L397 52 Q361 51 353 85 L363 165 Q368 199 402 204 Q504 217 560 190 Q585 178 587 146 Z"
+          fill="url(#smartLens)" stroke="url(#frameMain)" stroke-width="16" stroke-linejoin="round"/>
+    <path d="M582 81 Q561 56 519 55 L397 52 Q361 51 353 85 L363 165 Q368 199 402 204 Q504 217 560 190 Q585 178 587 146 Z"
+          fill="none" stroke="url(#frameBevelTop)" stroke-width="2.2" stroke-linejoin="round"/>
+  </g>
+  <g id="led-strip" filter="url(#vxLedGlow)">
+    <rect x="90" y="99" width="6.5" height="33" rx="3.25" fill="#38bdf8"/>
+    <rect x="91.1" y="100.5" width="2" height="28" rx="1" fill="#e0f7ff" opacity="0.85"/>
+  </g>
+  <g stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.1" fill="none">
+    <path class="hud-line" d="M126 168 L148 168 L158 178 L215 178"/>
+    <circle class="hud-node" cx="218" cy="178" r="2" fill="#38bdf8" fill-opacity="0.35"/>
+    <path class="hud-line" d="M554 168 L532 168 L522 178 L465 178"/>
+    <circle class="hud-node" cx="462" cy="178" r="2" fill="#38bdf8" fill-opacity="0.35"/>
+  </g>
+  <!-- voice assistant waveform inside the left lens -->
+  <g id="hud" fill="#38bdf8" filter="url(#vxGlow)" opacity="0.95">
+    <rect class="hud-bar" x="151.2" y="122.0" width="4.6" height="16.1" rx="2.3"/>
+    <rect class="hud-bar" x="162.7" y="110.5" width="4.6" height="39.1" rx="2.3"/>
+    <rect class="hud-bar" x="174.2" y="96.7" width="4.6" height="66.7" rx="2.3"/>
+    <rect class="hud-bar" x="185.7" y="108.2" width="4.6" height="43.7" rx="2.3"/>
+    <rect class="hud-bar" x="197.2" y="87.5" width="4.6" height="85.1" rx="2.3"/>
+    <rect class="hud-bar" x="208.7" y="103.5" width="4.6" height="52.9" rx="2.3"/>
+    <rect class="hud-bar" x="220.2" y="92.1" width="4.6" height="75.9" rx="2.3"/>
+    <rect class="hud-bar" x="231.7" y="110.5" width="4.6" height="39.1" rx="2.3"/>
+    <rect class="hud-bar" x="243.2" y="119.7" width="4.6" height="20.7" rx="2.3"/>
+    <rect class="hud-bar" x="254.7" y="126.5" width="4.6" height="9.2" rx="2.3"/>
+    <rect class="hud-bar" x="266.2" y="128.8" width="4.6" height="4.6" rx="2.3"/>
+  </g>
+  <path d="M114 82 Q145 62 204 63 L272 61 Q293 61 307 81 Q244 96 164 119 L114 137 Z" fill="url(#glassGlare)" class="glare"/>
+  <path d="M566 82 Q535 62 476 63 L408 61 Q387 61 373 81 Q436 96 516 119 L566 137 Z" fill="url(#glassGlare)" class="glare"/>
+  <path d="M122 66 Q165 56 245 56" fill="none" stroke="#e2f1ff" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M558 66 Q515 56 435 56" fill="none" stroke="#e2f1ff" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+</svg>
