@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Instrument+Serif&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <title>VisionX | Buy now</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+
+        <a class="logo" href="index.html">
+            Vision<span>X</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="release.html">Release</a>
+            <a href="features.html">Features</a>
+            <a href="book.html" class="active">Buy now</a>
+            <a href="about.html">About us</a>
+        </nav>
+
+    </header>
+
+    <main class="booking-main">
+        <div class="book-container">
+
+            <!-- ===== HERO ===== -->
+            <section class="book-hero">
+                <h1>احجز نظارتك الآن</h1>
+                <span class="book-badge">كن أول من يجرب المستقبل</span>
+                <p>اختر اللون المناسب وسجل بياناتك في نموذج الحجز التجريبي.</p>
+            </section>
+
+            <!-- ===== BOOKING FORM ===== -->
+            <section class="book-panel">
+                <h2>نموذج الحجز</h2>
+
+                <form>
+                    <div class="book-field">
+                        <label for="full-name">الاسم بالكامل</label>
+                        <input id="full-name" type="text" placeholder="اكتب اسمك بالكامل" dir="auto" required>
+                    </div>
+
+                    <div class="book-field">
+                        <label for="email">البريد الإلكتروني</label>
+                        <input id="email" type="email" placeholder="example@gmail.com" dir="ltr" required>
+                    </div>
+
+                    <div class="book-field">
+                        <label for="phone">رقم التليفون</label>
+                        <input id="phone" type="tel" placeholder="01xxxxxxxxx" dir="ltr" required>
+                    </div>
+
+                    <div class="book-field">
+                        <label for="address">العنوان</label>
+                        <input id="address" type="text" placeholder="اكتب عنوانك" dir="auto" required>
+                    </div>
+
+                    <div class="book-field">
+                        <label for="color">اختر اللون</label>
+                        <select id="color" required>
+                            <option value="">اختر اللون</option>
+                            <option>أسود كلاسيكي</option>
+                            <option>فضي عصري</option>
+                            <option>شفاف</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="book-btn">تأكيد الحجز</button>
+                </form>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>VisionX Team © 2026</p>
+    </footer>
+
+</body>
+
+</html>
